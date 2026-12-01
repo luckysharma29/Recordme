@@ -4,6 +4,11 @@ options:
   deploymentTarget:
     macOS: "14.4"
     iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
 packages:
   RecordmeCore:
     path: .
@@ -12,12 +17,21 @@ targets:
     type: application
     platform: macOS
     sources: [Apps/macOS]
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.recordme.mac
+        PRODUCT_NAME: Recordme
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
     dependencies:
       - package: RecordmeCore
     info:
       path: Apps/macOS/Info.plist
       properties:
         LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: Recordings stay on this Mac.
         NSMicrophoneUsageDescription: Recordme records your microphone so your side of the meeting is transcribed.
         NSAudioCaptureUsageDescription: Recordme captures audio from Teams, Zoom or your browser so the other participants are transcribed.
         NSSpeechRecognitionUsageDescription: Recordme transcribes recordings on this Mac. Audio never leaves your device.
@@ -30,6 +44,11 @@ targets:
     type: application
     platform: iOS
     sources: [Apps/iOS]
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.recordme.ios
+        PRODUCT_NAME: Recordme
     dependencies:
       - package: RecordmeCore
     info:

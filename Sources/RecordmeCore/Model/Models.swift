@@ -6,7 +6,13 @@ public enum RecordingSource: String, Codable, Sendable, CaseIterable {
 }
 
 public enum RecordingStatus: String, Codable, Sendable {
-    case recording, finalizing, transcribing, completed, needsRetry
+    /// Audio is being captured.
+    case recording
+    /// Chunks are being sealed and transcoded to the final `.m4a` files.
+    case finalizing
+    /// Audio is final and waiting for the transcription queue (Milestone 2).
+    case queued
+    case transcribing, completed, needsRetry
 }
 
 /// Separate tracks give reliable Me / Remote attribution. REQ-CAP-001, REQ-TRN-004
