@@ -20,10 +20,6 @@ jobs:
         run: xcodegen generate
       - name: Build RecordmeMac (unsigned)
         run: |
-          set -o pipefail
           xcodebuild -project Recordme.xcodeproj -scheme RecordmeMac \
             -destination 'platform=macOS' -configuration Debug \
-            CODE_SIGNING_ALLOWED=NO build | xcpretty || \
-          xcodebuild -project Recordme.xcodeproj -scheme RecordmeMac \
-            -destination 'platform=macOS' -configuration Debug \
-            CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|warning: .*(deprecated|Sendable)|BUILD" | head -100
+            CODE_SIGNING_ALLOWED=NO build -quiet

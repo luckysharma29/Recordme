@@ -29,13 +29,13 @@ final class ProcessTapSource: AudioSource {
         case .microphoneOnly:
             throw RecorderError.invalidScope
         case .allSystemAudio:
-            let own = processes.filter { $0.pid == getpid() }.map { NSNumber(value: $0.objectID) }
+            let own = processes.filter { $0.pid == getpid() }.map(\.objectID)
             description = CATapDescription(stereoGlobalTapButExcludeProcesses: own)
             name = "All system audio"
         case .apps:
             let targets = processes.filter { scope.includes(bundleID: $0.bundleID) }
             guard !targets.isEmpty else { throw RecorderError.appNotRunning(scope.label) }
-            description = CATapDescription(stereoMixdownOfProcesses: targets.map { NSNumber(value: $0.objectID) })
+            description = CATapDescription(stereoMixdownOfProcesses: targets.map(\.objectID))
             name = scope.label
         }
         description.uuid = UUID()
