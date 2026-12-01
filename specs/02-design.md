@@ -173,7 +173,10 @@ protocol TranscriptionEngine {
 
 ### 4.3 Job scheduling
 
-* `TranscriptionQueue` (actor) persists jobs in SQLite so they survive restarts.
+* The queue is derived from manifests on disk: status `queued` or an interrupted `transcribing` means "to do", oldest first (`TranscriptionPlanner`). No separate job table is needed, and a crash mid-transcription resumes on next launch. `transcriptionAttempts` caps automatic retries at 2 so a crashing input cannot loop.
+* Before a track is sent to the engine, a silence gate skips tracks whose loudest one-second window is below -50 dBFS. Whisper otherwise produces text such as "Thank you." from silence, which would violate Constitution 1.
+* Echo suppression (`EchoSuppressor`) drops a mic segment only when it overlaps a remote segment within 1.5 s and at least 60% of its words also appear in that remote segment. It changes attribution only, never wording, and can be turned off in Settings.
+* The canonical transcript is `transcript.json` next to the audio. SQLite + FTS5 arrives with the library search in Milestone 3.
 * iOS: long jobs run in `BGProcessingTask` while charging, or foreground with progress. If sync is on and the user chose "Transcribe on Mac", job is marked `deferredToMac` (REQ-SYN-002).
 
 ## 5. Data model

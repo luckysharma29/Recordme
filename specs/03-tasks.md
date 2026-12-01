@@ -25,13 +25,14 @@ Each task lists the requirements it satisfies. A task is done when its acceptanc
 
 ## Milestone 2: Transcription MVP (weeks 3 to 4)
 
-| ID | Task | Traces to |
-| --- | --- | --- |
-| T-02-01 | `TranscriptionEngine` protocol + `SpeechAnalyzerEngine` | REQ-TRN-001, 002, 005 |
-| T-02-02 | `WhisperKitEngine` fallback with model download + checksum | REQ-TRN-001, NFR-07 |
-| T-02-03 | Per-track transcription, Me/Remote attribution, merger | REQ-TRN-003, 004 |
-| T-02-04 | Persistent `TranscriptionQueue` | REQ-TRN-009 |
-| T-QA-01 | WER benchmark set (10 h of call + room audio) and harness | NFR-03 |
+| ID | Task | Traces to | Status |
+| --- | --- | --- | --- |
+| T-02-01 | `TranscriptionEngine` protocol + `SpeechAnalyzerEngine` | REQ-TRN-001, 002, 005 | Built, needs on-device test |
+| T-02-02 | `WhisperKitEngine` fallback with model download | REQ-TRN-001, NFR-07 | Built, needs on-device test. Download integrity relies on Hugging Face hub hashes; own SHA-256 pinning is backlog |
+| T-02-03 | Per-track transcription, Me/Remote attribution, merger, echo suppression, silence gate | REQ-TRN-003, 004 | Built, unit tested |
+| T-02-04 | Persistent queue (derived from manifests) + re-transcribe | REQ-TRN-009 | Built, unit tested |
+| T-02-05 | Transcript window with search, copy and export | REQ-EXP-001, REQ-LIB-003 (partial) | Built |
+| T-QA-01 | WER harness (`recordme-wer`) | NFR-03 | Harness built; benchmark audio set still to be recorded |
 
 ## Milestone 3: Library (weeks 4 to 5)
 
