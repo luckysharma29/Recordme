@@ -12,6 +12,9 @@ settings:
 packages:
   RecordmeCore:
     path: .
+  WhisperKit:
+    url: https://github.com/argmaxinc/WhisperKit
+    from: 0.9.0
 targets:
   RecordmeMac:
     type: application
@@ -26,6 +29,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
     dependencies:
       - package: RecordmeCore
+      - package: WhisperKit
     info:
       path: Apps/macOS/Info.plist
       properties:
@@ -40,6 +44,7 @@ targets:
       path: Apps/macOS/Recordme.entitlements
       properties:
         com.apple.security.device.audio-input: true
+        com.apple.security.network.client: true
   RecordmeiOS:
     type: application
     platform: iOS

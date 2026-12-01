@@ -39,6 +39,14 @@ public struct RecordingManifest: Codable, Sendable, Identifiable, Equatable {
     public var duration: TimeInterval
     public var tracks: [TrackInfo]
     public var notes: [String]
+    /// Engine that produced the current transcript, for example `apple.speechanalyzer`.
+    public var transcriptionEngine: String?
+    /// Locale used (or detected) for the current transcript.
+    public var transcriptionLocale: String?
+    /// Last transcription failure, shown in the library. REQ-TRN-009
+    public var transcriptionError: String?
+    /// Attempts made since the recording was last queued; stops automatic retry loops.
+    public var transcriptionAttempts: Int?
 
     public init(
         id: UUID = UUID(),

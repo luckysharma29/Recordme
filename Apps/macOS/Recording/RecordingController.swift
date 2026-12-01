@@ -33,6 +33,7 @@ final class RecordingController: ObservableObject {
     private var startedAt = Date()
     private var pausedAt: Date?
     private var pausedTotal: TimeInterval = 0
+    private var libraryObserver: NSObjectProtocol?
 
     private enum Keys {
         static let scope = "captureScope"
@@ -48,6 +49,9 @@ final class RecordingController: ObservableObject {
             scope = .allSystemAudio
         }
         consentAccepted = UserDefaults.standard.bool(forKey: Keys.consent)
+        libraryObserver = NotificationCenter.default.addObserver(forName: .recordmeLibraryChanged, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.refreshLibrary() }
+        }
         try? FileManager.default.createDirectory(at: layout.recordingsDirectory, withIntermediateDirectories: true)
         recoverInterruptedRecordings()
     }
@@ -158,7 +162,10 @@ final class RecordingController: ObservableObject {
         activeSourceNames = []
         micLevel = 0
         systemLevel = 0
-        if case .failure(let error) = result {
+        switch result {
+        case .success:
+            NotificationCenter.default.post(name: .recordmeRecordingQueued, object: nil)
+        case .failure(let error):
             errorMessage = "Saved the raw audio but could not finish the file: \(error.localizedDescription). It will be retried on next launch."
         }
         apply(.chunksSealed)
@@ -189,6 +196,10 @@ final class RecordingController: ObservableObject {
 
     func reveal(_ id: UUID) {
         NSWorkspace.shared.activateFileViewerSelecting([layout.recordingDirectory(id)])
+    }
+
+    func transcript(_ id: UUID) -> Recording? {
+        try? store.readTranscript(id)
     }
 
     func audioURL(_ manifest: RecordingManifest, track: TrackKind) -> URL? {
@@ -284,7 +295,10 @@ final class RecordingController: ObservableObject {
             for manifest in pending {
                 _ = try? RecordingFinalizer(layout: layout).finalize(manifest.id)
             }
-            await MainActor.run { self.refreshLibrary() }
+            await MainActor.run {
+                self.refreshLibrary()
+                NotificationCenter.default.post(name: .recordmeRecordingQueued, object: nil)
+            }
         }
     }
 
