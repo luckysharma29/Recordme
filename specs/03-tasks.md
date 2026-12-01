@@ -13,15 +13,15 @@ Each task lists the requirements it satisfies. A task is done when its acceptanc
 
 ## Milestone 1: macOS MVP capture (weeks 2 to 3)
 
-| ID | Task | Traces to |
-| --- | --- | --- |
-| T-01-01 | `MicSource` with AVAudioEngine | REQ-CAP-001 |
-| T-01-02 | `CoreAudioTapSource` (process taps, per-app scope) | REQ-CAP-001, 002 |
-| T-01-03 | `ScreenCaptureKitSource` fallback | REQ-CAP-001 |
-| T-01-04 | `ChunkedAudioWriter` + manifest + `RecoveryService` | REQ-CAP-003, NFR-04 |
-| T-01-05 | `RecordingSession` state machine with pause/resume | REQ-CAP-006 |
-| T-01-06 | Menu bar UI with indicator and levels | REQ-CAP-005 |
-| T-01-07 | Permission onboarding + first-run consent notice | REQ-PRV-001, 003 |
+| ID | Task | Traces to | Status |
+| --- | --- | --- | --- |
+| T-01-01 | `MicSource` with AVAudioEngine | REQ-CAP-001 | Built, needs on-device test |
+| T-01-02 | `CoreAudioTapSource` (process taps, per-app scope) | REQ-CAP-001, 002 | Built, needs on-device test |
+| T-01-03 | `ScreenCaptureKitSource` fallback | REQ-CAP-001 | Built, needs on-device test |
+| T-01-04 | `ChunkedAudioWriter` + manifest + `RecoveryService` | REQ-CAP-003, NFR-04 | Built, needs on-device test |
+| T-01-05 | `RecordingSession` state machine with pause/resume | REQ-CAP-006 | Built, needs on-device test |
+| T-01-06 | Menu bar UI with indicator and levels | REQ-CAP-005 | Built, needs on-device test |
+| T-01-07 | Permission onboarding + first-run consent notice | REQ-PRV-001, 003 | Built, needs on-device test |
 
 ## Milestone 2: Transcription MVP (weeks 3 to 4)
 

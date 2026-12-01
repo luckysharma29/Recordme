@@ -124,10 +124,11 @@ stateDiagram-v2
 
 ### 3.5 Crash-safe writing (REQ-CAP-003, NFR-04)
 
-* Each track writes rolling **10 s CAF chunks** (`track-mic/000123.caf`) via `AVAudioFile`, fsync on rotation.
+* Each track writes rolling **10 s CAF chunks** (`chunks/mic/000123.caf`) via `AVAudioFile`, as 16-bit PCM, 48 kHz mono. PCM rather than AAC so chunks join without encoder-priming gaps and a chunk open during a crash stays readable. Transient size is about 345 MB per hour per track.
 * A `session.json` manifest is updated on every rotation (atomic write via temp file + rename).
 * On launch, `RecoveryService` scans for manifests with state `recording`, seals them, and enqueues transcription.
-* On finalize, chunks are concatenated and transcoded to `mic.m4a` / `system.m4a`; chunks are deleted only after the transcode is verified.
+* On finalize, chunks are concatenated and transcoded to `mic.m4a` / `system.m4a` (AAC 64 kbps); chunks are deleted only after the transcode duration is verified. Status then moves to `queued` for the transcription queue.
+* Capture callbacks only copy the buffer; resampling, downmix, level metering and disk writes happen on a per-track serial queue, never on the real-time audio thread.
 
 ### 3.6 Meeting detection on macOS (REQ-CAP-007, 008)
 
