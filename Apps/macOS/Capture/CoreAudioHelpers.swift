@@ -26,7 +26,9 @@ enum CA {
         var addr = address(selector)
         var size = UInt32(MemoryLayout<T>.size)
         var value = initial
-        try check(AudioObjectGetPropertyData(object, &addr, 0, nil, &size, &value), "Read property \(selector)")
+        try withUnsafeMutableBytes(of: &value) { raw in
+            try check(AudioObjectGetPropertyData(object, &addr, 0, nil, &size, raw.baseAddress!), "Read property \(selector)")
+        }
         return value
     }
 
@@ -37,8 +39,10 @@ enum CA {
         let count = Int(size) / MemoryLayout<T>.stride
         guard count > 0 else { return [] }
         var values = [T](repeating: element, count: count)
-        try check(AudioObjectGetPropertyData(object, &addr, 0, nil, &size, &values), "Read array \(selector)")
-        return values
+        try values.withUnsafeMutableBytes { raw in
+            try check(AudioObjectGetPropertyData(object, &addr, 0, nil, &size, raw.baseAddress!), "Read array \(selector)")
+        }
+        return Array(values.prefix(Int(size) / MemoryLayout<T>.stride))
     }
 
     static func readString(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector) throws -> String {
