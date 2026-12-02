@@ -39,6 +39,12 @@ final class TranscriptionSettings: ObservableObject {
     @Published var suppressEcho: Bool { didSet { defaults.set(suppressEcho, forKey: "suppressEcho") } }
     @Published var autoTranscribe: Bool { didSet { defaults.set(autoTranscribe, forKey: "autoTranscribe") } }
 
+    // Auto-export to a synced folder (OneDrive / SharePoint, iCloud Drive, Dropbox). REQ-EXP-004
+    @Published var autoExportEnabled: Bool { didSet { defaults.set(autoExportEnabled, forKey: "autoExportEnabled") } }
+    @Published var autoExportFolder: String? { didSet { defaults.set(autoExportFolder, forKey: "autoExportFolder") } }
+    @Published var autoExportFormats: Set<String> { didSet { defaults.set(Array(autoExportFormats), forKey: "autoExportFormats") } }
+    @Published var autoExportAudio: Bool { didSet { defaults.set(autoExportAudio, forKey: "autoExportAudio") } }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         engine = EnginePreference(rawValue: defaults.string(forKey: "engine") ?? "") ?? .automatic
@@ -46,6 +52,14 @@ final class TranscriptionSettings: ObservableObject {
         whisperModel = WhisperKitEngine.Model(rawValue: defaults.string(forKey: "whisperModel") ?? "") ?? .turbo
         suppressEcho = defaults.object(forKey: "suppressEcho") as? Bool ?? true
         autoTranscribe = defaults.object(forKey: "autoTranscribe") as? Bool ?? true
+        autoExportEnabled = defaults.bool(forKey: "autoExportEnabled")
+        autoExportFolder = defaults.string(forKey: "autoExportFolder")
+        autoExportFormats = Set(defaults.stringArray(forKey: "autoExportFormats") ?? [ExportFormat.markdown.rawValue])
+        autoExportAudio = defaults.bool(forKey: "autoExportAudio")
+    }
+
+    var autoExportFormatList: [ExportFormat] {
+        ExportFormat.allCases.filter { autoExportFormats.contains($0.rawValue) }
     }
 
     /// nil means automatic.

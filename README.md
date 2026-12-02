@@ -44,6 +44,7 @@ Most meeting tools upload your audio, add a bot to the call and hand you an AI s
 | Library | Search across all transcripts, rename recordings and speakers, re-transcribe with other settings |
 | Player | Playback synced to the transcript: the current line is highlighted, click any line to play from it |
 | Export | TXT, Markdown, SRT, WebVTT, JSON; audio combined or as separate Me and Remote tracks; Share menu and drag-and-drop |
+| Auto-export | Save transcripts to a folder automatically; point it at OneDrive/SharePoint, iCloud Drive or Dropbox to sync ([guide](docs/sync-to-onedrive-sharepoint.md)) |
 | Claude integration | Built-in local MCP server: let Claude Desktop or Claude Code list, read and search your transcripts when you ask. Off until you connect it ([guide](docs/claude-integration.md)) |
 | Consent | First-run legal notice and a one-click consent message to paste into the meeting chat |
 

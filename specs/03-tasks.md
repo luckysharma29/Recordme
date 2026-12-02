@@ -50,6 +50,7 @@ Each task lists the requirements it satisfies. A task is done when its acceptanc
 | T-03-03 | Speaker rename, recording rename, delete with confirmation | REQ-TRN-010, REQ-LIB-005 | Built, needs on-device test |
 | T-03-04 | Audio export (combined or per track), Share menu, drag a row out as Markdown | REQ-EXP-002, 003 | Built, needs on-device test |
 | T-03-05 | Measure NFR-01/02/03/04 on real Macs | NFR-01..04 | Needs testers |
+| T-03-06 | Auto-export to a synced folder (OneDrive/SharePoint, iCloud Drive, Dropbox) with stable tagged names and backfill | REQ-EXP-004 | Built, needs on-device test |
 
 **MVP release gate (macOS):** M1 to M3 complete, NFR-01/02/03/04 measured and met.
 
@@ -78,4 +79,4 @@ Each task lists the requirements it satisfies. A task is done when its acceptanc
 
 ## Backlog (Could)
 
-REQ-CAP-011 (ReplayKit spike), REQ-CAP-012, REQ-TRN-011, REQ-TRN-012, REQ-LIB-006, REQ-EXP-004, REQ-SYN-003 (S3 backup), REQ-PRV-007.
+REQ-CAP-011 (ReplayKit spike), REQ-CAP-012, REQ-TRN-011, REQ-TRN-012, REQ-LIB-006, REQ-SYN-003 (S3 backup), REQ-PRV-007.

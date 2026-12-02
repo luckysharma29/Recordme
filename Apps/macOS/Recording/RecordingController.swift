@@ -221,6 +221,7 @@ final class RecordingController: ObservableObject {
             try store.writeTranscript(recording)
             transcriptCache[recording.id] = nil
             NotificationCenter.default.post(name: .recordmeLibraryChanged, object: nil)
+            NotificationCenter.default.post(name: .recordmeTranscriptUpdated, object: recording.id)
         } catch {
             errorMessage = "Could not save transcript: \(error.localizedDescription)"
         }
@@ -235,6 +236,7 @@ final class RecordingController: ObservableObject {
         if var transcript = try? store.readTranscript(id) {
             transcript.rename(to: trimmed)
             try? store.writeTranscript(transcript)
+            NotificationCenter.default.post(name: .recordmeTranscriptUpdated, object: id)
         }
         transcriptCache[id] = nil
         refreshLibrary()

@@ -11,6 +11,7 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 * Rename speakers (applies to every line and to exports) and rename recordings
 * Export audio as one combined file or as separate Me and Remote tracks; Share menu; drag a recording out as a Markdown transcript
 * Delete asks for confirmation
+* Auto-export: save transcripts (and optionally audio) to a folder such as OneDrive/SharePoint, iCloud Drive or Dropbox whenever they finish or change; export all existing transcripts in one click
 
 ## 0.1.0 (2026-12-02)
 

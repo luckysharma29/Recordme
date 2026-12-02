@@ -87,7 +87,7 @@ Priority: **M** = Must (MVP), **S** = Should (v1.0), **C** = Could (later).
 | REQ-EXP-001 | M | The system shall export a transcript as TXT, Markdown, SRT, WebVTT and JSON. |
 | REQ-EXP-002 | M | The system shall export the audio as M4A (AAC) with an option for separate per-track files. |
 | REQ-EXP-003 | S | Export shall be available through the share sheet on both platforms and drag-and-drop on macOS. |
-| REQ-EXP-004 | C | The system shall auto-export transcripts to a user-chosen folder (for example an Obsidian vault). |
+| REQ-EXP-004 | S | The system shall auto-export transcripts (chosen formats, optionally audio) to a user-chosen folder when they are created or edited, so that OneDrive/SharePoint, iCloud Drive, Dropbox or an Obsidian vault can sync them. |
 
 ### 4.5 Sync (SYN)
 

@@ -9,12 +9,14 @@ struct RecordmeMacApp: App {
     @StateObject private var recorder: RecordingController
     @StateObject private var settings: TranscriptionSettings
     @StateObject private var transcriber: TranscriptionService
+    @StateObject private var exporter: AutoExporter
 
     init() {
         let settings = TranscriptionSettings()
         _recorder = StateObject(wrappedValue: RecordingController())
         _settings = StateObject(wrappedValue: settings)
         _transcriber = StateObject(wrappedValue: TranscriptionService(settings: settings))
+        _exporter = StateObject(wrappedValue: AutoExporter(settings: settings))
     }
 
     var body: some Scene {
@@ -23,6 +25,7 @@ struct RecordmeMacApp: App {
             LibraryView()
                 .environmentObject(recorder)
                 .environmentObject(transcriber)
+                .environmentObject(exporter)
                 .frame(minWidth: 760, minHeight: 460)
         }
         .defaultSize(width: 900, height: 560)
@@ -48,6 +51,7 @@ struct RecordmeMacApp: App {
             SettingsView()
                 .environmentObject(settings)
                 .environmentObject(transcriber)
+                .environmentObject(exporter)
         }
     }
 }

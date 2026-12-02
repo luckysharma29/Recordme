@@ -118,6 +118,9 @@ final class TranscriptionService: ObservableObject {
         try? store.write(manifest)
         progress = 1
         notifyLibrary()
+        if manifest.status == .completed {
+            NotificationCenter.default.post(name: .recordmeTranscriptUpdated, object: manifest.id)
+        }
     }
 
     /// Apple SpeechAnalyzer when available and the language is supported, otherwise WhisperKit. ADR 0003
