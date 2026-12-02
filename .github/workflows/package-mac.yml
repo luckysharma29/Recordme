@@ -6,6 +6,11 @@ on:
 permissions:
   contents: write
 
+# A newer push cancels an older packaging run so beta-latest is never overwritten by a stale build.
+concurrency:
+  group: package-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   package:
     runs-on: macos-15
