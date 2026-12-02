@@ -43,12 +43,13 @@ Each task lists the requirements it satisfies. A task is done when its acceptanc
 
 ## Milestone 3: Library (weeks 4 to 5)
 
-| ID | Task | Traces to |
-| --- | --- | --- |
-| T-03-01 | GRDB store + FTS5 search | REQ-LIB-001, 003 |
-| T-03-02 | Library window, synced player + transcript | REQ-LIB-002 |
-| T-03-03 | Speaker rename, delete recording | REQ-TRN-010, REQ-LIB-005 |
-| T-03-04 | Export UI, share sheet, drag-and-drop | REQ-EXP-002, 003 |
+| ID | Task | Traces to | Status |
+| --- | --- | --- | --- |
+| T-03-01 | Search across all transcripts (in-memory index shared with the MCP server; SQLite FTS5 deferred, see design 4.3) | REQ-LIB-001, 003 | Built, unit tested |
+| T-03-02 | Transcript window with synced player: play/pause, scrubber, skip, speed, follow, click a line to play | REQ-LIB-002 | Built, needs on-device test |
+| T-03-03 | Speaker rename, recording rename, delete with confirmation | REQ-TRN-010, REQ-LIB-005 | Built, needs on-device test |
+| T-03-04 | Audio export (combined or per track), Share menu, drag a row out as Markdown | REQ-EXP-002, 003 | Built, needs on-device test |
+| T-03-05 | Measure NFR-01/02/03/04 on real Macs | NFR-01..04 | Needs testers |
 
 **MVP release gate (macOS):** M1 to M3 complete, NFR-01/02/03/04 measured and met.
 

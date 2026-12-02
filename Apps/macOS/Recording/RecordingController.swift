@@ -188,9 +188,11 @@ final class RecordingController: ObservableObject {
         recordings = store.all()
     }
 
+    /// Removes audio, transcript and manifest. REQ-LIB-005
     func delete(_ id: UUID) {
         guard id != manifest?.id else { return }
         try? store.delete(id)
+        transcriptCache[id] = nil
         refreshLibrary()
     }
 
@@ -200,6 +202,76 @@ final class RecordingController: ObservableObject {
 
     func transcript(_ id: UUID) -> Recording? {
         try? store.readTranscript(id)
+    }
+
+    // MARK: Library editing and search (Milestone 3)
+
+    /// A seek requested from search results, consumed by the transcript window.
+    @Published var pendingSeek: (id: UUID, time: TimeInterval)?
+
+    private var transcriptCache: [UUID: (updatedAt: Date, recording: Recording)] = [:]
+
+    func manifest(_ id: UUID) -> RecordingManifest? {
+        recordings.first { $0.id == id } ?? (try? store.read(id))
+    }
+
+    /// Saves edits such as speaker renames. REQ-TRN-010
+    func saveTranscript(_ recording: Recording) {
+        do {
+            try store.writeTranscript(recording)
+            transcriptCache[recording.id] = nil
+            NotificationCenter.default.post(name: .recordmeLibraryChanged, object: nil)
+        } catch {
+            errorMessage = "Could not save transcript: \(error.localizedDescription)"
+        }
+    }
+
+    func rename(_ id: UUID, to title: String) {
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, var manifest = try? store.read(id) else { return }
+        manifest.title = trimmed
+        manifest.updatedAt = Date()
+        try? store.write(manifest)
+        if var transcript = try? store.readTranscript(id) {
+            transcript.rename(to: trimmed)
+            try? store.writeTranscript(transcript)
+        }
+        transcriptCache[id] = nil
+        refreshLibrary()
+    }
+
+    /// Search every finished transcript. Transcripts are cached until their recording changes. REQ-LIB-003
+    func search(_ query: String) -> (hits: [TranscriptHit], total: Int) {
+        var transcripts: [Recording] = []
+        for manifest in recordings where manifest.status == .completed {
+            if let cached = transcriptCache[manifest.id], cached.updatedAt == manifest.updatedAt {
+                transcripts.append(cached.recording)
+            } else if let loaded = try? store.readTranscript(manifest.id) {
+                transcriptCache[manifest.id] = (manifest.updatedAt, loaded)
+                transcripts.append(loaded)
+            }
+        }
+        return TranscriptSearch.search(transcripts, query: query)
+    }
+
+    func trackFiles(_ id: UUID) -> [RecordingAudio.TrackFile] {
+        guard let manifest = manifest(id) else { return [] }
+        return RecordingAudio.trackFiles(manifest, layout: layout)
+    }
+
+    /// Writes the transcript as Markdown to a temporary file for sharing and drag-and-drop. REQ-EXP-003
+    func shareableTranscriptFile(_ id: UUID) -> URL? {
+        guard let recording = transcript(id),
+              let markdown = try? TranscriptExporter.export(recording, as: .markdown) else { return nil }
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Recordme Share", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let url = dir.appendingPathComponent("\(RecordingAudio.safeFileName(recording.title)).md")
+        do {
+            try markdown.write(to: url, atomically: true, encoding: .utf8)
+            return url
+        } catch {
+            return nil
+        }
     }
 
     func audioURL(_ manifest: RecordingManifest, track: TrackKind) -> URL? {

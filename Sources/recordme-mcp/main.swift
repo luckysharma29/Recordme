@@ -18,7 +18,10 @@ if args.contains("--help") {
 }
 
 let layout = libraryPath.map { RecordingLayout(root: URL(fileURLWithPath: ($0 as NSString).expandingTildeInPath)) } ?? .default()
-let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
+// Inside Recordme.app/Contents/MacOS, report the app's version.
+let appInfo = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
+    .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Info.plist")
+let version = (NSDictionary(contentsOf: appInfo)?["CFBundleShortVersionString"] as? String) ?? "dev"
 let server = RecordmeMCPServer(layout: layout, version: version)
 FileHandle.standardError.write(Data("recordme-mcp: serving \(layout.root.path)\n".utf8))
 

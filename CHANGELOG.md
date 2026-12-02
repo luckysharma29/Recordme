@@ -6,6 +6,11 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 
 * Claude integration: bundled read-only MCP server (`list_recordings`, `get_transcript`, `search_transcripts`) with one-click Connect to Claude Desktop and a Claude Code setup command (ADR 0006)
 * Main window with recording controls and Dock icon; always-visible transcript status with Open, Retry or progress
+* Transcript player: play/pause, scrubber, 10 s skip, speed, current line highlighted and followed, click a time to play from it
+* Search across all transcripts from the main window; results open the transcript at that moment
+* Rename speakers (applies to every line and to exports) and rename recordings
+* Export audio as one combined file or as separate Me and Remote tracks; Share menu; drag a recording out as a Markdown transcript
+* Delete asks for confirmation
 
 ## 0.1.0 (2026-12-02)
 

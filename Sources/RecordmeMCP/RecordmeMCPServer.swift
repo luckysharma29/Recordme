@@ -178,26 +178,16 @@ public final class RecordmeMCPServer {
 
     private func searchTranscripts(_ args: [String: Any]) throws -> String {
         guard let query = args["query"] as? String else { throw ToolError("query is required") }
-        let words = TextNormalizer.words(query)
+        let words = TranscriptSearch.queryWords(query)
         guard !words.isEmpty else { throw ToolError("query is empty") }
         let limit = Self.clamp(args["limit"], default: 30)
-
-        var lines: [String] = []
-        var total = 0
-        for manifest in store.all() where manifest.status == .completed {
-            guard let recording = try? store.readTranscript(manifest.id) else { continue }
-            for segment in recording.orderedSegments {
-                let segmentWords = Set(TextNormalizer.words(segment.text))
-                guard words.allSatisfy(segmentWords.contains) else { continue }
-                total += 1
-                if lines.count < limit {
-                    let speaker = recording.speaker(for: segment.speakerID)?.label ?? "Unknown"
-                    lines.append("- [\(Self.shortID(manifest.id))] \(manifest.title), \(Self.formatDate(manifest.startedAt)) at \(TimeFormat.clock(segment.start)), \(speaker): \(segment.text)")
-                }
-            }
+        let transcripts = store.all().filter { $0.status == .completed }.compactMap { try? store.readTranscript($0.id) }
+        let result = TranscriptSearch.search(transcripts, query: query, limit: limit)
+        guard result.total > 0 else { return "No lines contain all of: \(words.joined(separator: " "))." }
+        let lines = result.hits.map {
+            "- [\(Self.shortID($0.recordingID))] \($0.recordingTitle), \(Self.formatDate($0.recordingDate)) at \(TimeFormat.clock($0.start)), \($0.speaker): \($0.text)"
         }
-        guard total > 0 else { return "No lines contain all of: \(words.joined(separator: " "))." }
-        return "\(total) matching line(s)\(total > limit ? ", showing \(limit)" : ""):\n\n" + lines.joined(separator: "\n")
+        return "\(result.total) matching line(s)\(result.total > limit ? ", showing \(limit)" : ""):\n\n" + lines.joined(separator: "\n")
     }
 
     private func resolve(_ key: String) throws -> RecordingManifest {

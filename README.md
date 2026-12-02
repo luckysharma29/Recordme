@@ -41,8 +41,9 @@ Most meeting tools upload your audio, add a bot to the call and hand you an AI s
 | Crash safe | Audio is saved every 10 seconds; an interrupted recording is recovered on next launch |
 | Transcription | Apple on-device speech (macOS 26) or Whisper via [WhisperKit](https://github.com/argmaxinc/WhisperKit), 12 languages in Settings, auto language detection with Whisper |
 | Accuracy guards | Echo of the remote side on your mic is not duplicated under Me; silent tracks are skipped so no text is invented |
-| Library | Recordings with status, open transcript, search within a transcript, play each track, re-transcribe with other settings |
-| Export | TXT, Markdown, SRT, WebVTT, JSON, and the audio as M4A |
+| Library | Search across all transcripts, rename recordings and speakers, re-transcribe with other settings |
+| Player | Playback synced to the transcript: the current line is highlighted, click any line to play from it |
+| Export | TXT, Markdown, SRT, WebVTT, JSON; audio combined or as separate Me and Remote tracks; Share menu and drag-and-drop |
 | Claude integration | Built-in local MCP server: let Claude Desktop or Claude Code list, read and search your transcripts when you ask. Off until you connect it ([guide](docs/claude-integration.md)) |
 | Consent | First-run legal notice and a one-click consent message to paste into the meeting chat |
 
@@ -72,8 +73,8 @@ Audio and transcripts are stored in `~/Library/Application Support/Recordme`. Re
 
 Recordme is early (v0.x). It works for daily use on macOS; expect rough edges.
 
-* **Done:** macOS capture, on-device transcription, library, export.
-* **Next:** player synced to the transcript, search across all recordings, speaker rename ([Milestone 3](specs/03-tasks.md)).
+* **Done:** macOS capture, on-device transcription, synced player, search, export, Claude integration.
+* **Next:** performance and accuracy measurements on real Macs, auto-titles from your calendar ([task plan](specs/03-tasks.md)).
 * **Later:** iPhone app, auto start when a call begins, speaker diarisation (Speaker 1, 2...), iCloud sync, signed and notarized builds.
 * **Not planned:** AI summaries or meeting bots. That is a [design principle](specs/00-constitution.md), not a gap.
 
