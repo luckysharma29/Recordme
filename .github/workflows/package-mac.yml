@@ -51,6 +51,10 @@ jobs:
           pgrep -x Recordme || { echo "Recordme not running"; exit 1; }
           osascript -e 'tell application "System Events" to get name of every window of process "Recordme"' || true
           screencapture -x launch.png || true
+          if [ -f launch.png ]; then
+            sips -Z 1000 -s format jpeg -s formatOptions 60 launch.png --out launch-small.jpg >/dev/null
+            echo "LAUNCH_SCREENSHOT_BEGIN"; base64 -i launch-small.jpg; echo "LAUNCH_SCREENSHOT_END"
+          fi
           pkill -x Recordme || true
 
       - uses: actions/upload-artifact@v4
