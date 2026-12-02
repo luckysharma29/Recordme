@@ -23,6 +23,10 @@ Local-first meeting and call recorder for **macOS** and **iPhone** that produces
 | `Apps/` | SwiftUI app targets (macOS, iOS, iOS broadcast extension) |
 | `project.yml` | XcodeGen definition for the app targets |
 
+## Install
+
+See [INSTALL.md](INSTALL.md) for the ready-built DMG.
+
 ## Getting started (on a Mac)
 
 ```bash
