@@ -25,6 +25,13 @@ public struct WordErrorRate: Equatable, Sendable {
     public var insertions: Int
     public var referenceWords: Int
 
+    public init(substitutions: Int, deletions: Int, insertions: Int, referenceWords: Int) {
+        self.substitutions = substitutions
+        self.deletions = deletions
+        self.insertions = insertions
+        self.referenceWords = referenceWords
+    }
+
     public var errors: Int { substitutions + deletions + insertions }
     public var value: Double { referenceWords == 0 ? (errors == 0 ? 0 : 1) : Double(errors) / Double(referenceWords) }
 
