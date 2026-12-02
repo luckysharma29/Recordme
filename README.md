@@ -97,6 +97,10 @@ Xcode 26 or later. The project is spec-driven: requirements, design and decision
 
 Bug reports, test results on different Macs and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) and report security issues privately as described in [SECURITY.md](SECURITY.md).
 
+## Maintainer
+
+Maintained by Lucky ([lucky@cloud202.com](mailto:lucky@cloud202.com)).
+
 ## License
 
 [MIT](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
