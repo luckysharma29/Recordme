@@ -30,12 +30,15 @@ jobs:
 
       - name: Build universal Release (ad-hoc signed)
         run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF_NAME#v}"; else VERSION="0.1.0-beta"; fi
+          echo "Building version $VERSION (${{ github.run_number }})"
           xcodebuild -project Recordme.xcodeproj -scheme RecordmeMac \
             -configuration Release -destination 'generic/platform=macOS' \
             -derivedDataPath build \
             ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
             ENABLE_HARDENED_RUNTIME=NO \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             -skipMacroValidation -skipPackagePluginValidation \
             build -quiet
 
@@ -108,3 +111,28 @@ jobs:
             --target "$GITHUB_SHA" --prerelease \
             --title "Recordme beta (build ${{ github.run_number }})" \
             --notes-file notes.md
+
+      # Stable release from a version tag, e.g. `git tag v0.2.0 && git push origin v0.2.0`.
+      # README links to releases/latest/download/Recordme.dmg, which always points here.
+      - name: Publish versioned release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SUM=$(shasum -a 256 Recordme.dmg | cut -d' ' -f1)
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v v="$VERSION" '$0 ~ "^## "v" " {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
+          cat >> notes.md <<NOTES
+
+          ## Install
+
+          Download **Recordme.dmg** below, drag Recordme to Applications, then run once in Terminal (builds are not notarized yet):
+
+              xattr -dr com.apple.quarantine /Applications/Recordme.app
+              open /Applications/Recordme.app
+
+          macOS 14.4 or later, Apple Silicon or Intel. See INSTALL.md for details.
+
+          SHA-256: \`$SUM\`
+          NOTES
+          gh release create "$GITHUB_REF_NAME" Recordme.dmg --title "Recordme $VERSION" --notes-file notes.md --latest

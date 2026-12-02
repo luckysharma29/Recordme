@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Recordme version or build
+      placeholder: "0.1.0, or beta build 7"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: "macOS 26.1, MacBook Pro M3"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Recording, Transcription, Library or export, Install or permissions, Other]
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Capture and transcription settings
+      description: Capture mode, meeting app, engine and language
+      placeholder: "Microsoft Teams + mic, Automatic engine, English (UK)"
+  - type: markdown
+    attributes:
+      value: Please do not attach recordings or transcripts of real meetings. Security issues go through SECURITY.md, not public issues.
