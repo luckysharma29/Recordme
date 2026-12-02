@@ -34,6 +34,10 @@ swift test
 * Never block the real-time audio thread: copy buffers and hand them to a queue.
 * CI must pass: core tests and the macOS app build.
 
+## Releasing (maintainers)
+
+Add a `## x.y.z (date)` entry at the top of `CHANGELOG.md` and merge to the default branch. The packaging workflow builds the app with that version and publishes release `vx.y.z` with the DMG. Every push also refreshes the rolling `beta-latest` pre-release.
+
 ## Pull requests
 
 * One topic per PR, with a clear description and the requirement IDs it touches.

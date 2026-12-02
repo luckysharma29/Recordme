@@ -30,7 +30,8 @@ jobs:
 
       - name: Build universal Release (ad-hoc signed)
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF_NAME#v}"; else VERSION="0.1.0-beta"; fi
+          # Version comes from the newest "## x.y.z" heading in CHANGELOG.md.
+          VERSION=$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -c4-)
           echo "Building version $VERSION (${{ github.run_number }})"
           xcodebuild -project Recordme.xcodeproj -scheme RecordmeMac \
             -configuration Release -destination 'generic/platform=macOS' \
@@ -112,16 +113,18 @@ jobs:
             --title "Recordme beta (build ${{ github.run_number }})" \
             --notes-file notes.md
 
-      # Stable release from a version tag, e.g. `git tag v0.2.0 && git push origin v0.2.0`.
-      # README links to releases/latest/download/Recordme.dmg, which always points here.
+      # Stable release: when CHANGELOG.md's newest version has no release yet, publish it.
+      # To ship a new version, add a "## x.y.z (date)" entry at the top of CHANGELOG.md and push.
+      # README links to releases/latest/download/Recordme.dmg, which always points to the newest one.
       - name: Publish versioned release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          VERSION=$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -c4-)
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION already released"; exit 0; fi
           SUM=$(shasum -a 256 Recordme.dmg | cut -d' ' -f1)
-          VERSION="${GITHUB_REF_NAME#v}"
-          awk -v v="$VERSION" '$0 ~ "^## "v" " {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
+          awk -v v="$VERSION" 'index($0, "## " v " ") == 1 {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
           cat >> notes.md <<NOTES
 
           ## Install
@@ -135,4 +138,5 @@ jobs:
 
           SHA-256: \`$SUM\`
           NOTES
-          gh release create "$GITHUB_REF_NAME" Recordme.dmg --title "Recordme $VERSION" --notes-file notes.md --latest
+          gh release create "v$VERSION" Recordme.dmg --target "$GITHUB_SHA" \
+            --title "Recordme $VERSION" --notes-file notes.md --latest
