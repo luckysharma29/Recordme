@@ -3,6 +3,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   package:
     runs-on: macos-15
@@ -61,3 +64,29 @@ jobs:
           name: Recordme-macOS
           path: Recordme.dmg
           retention-days: 30
+
+      # Rolling pre-release with a stable link for teammates:
+      # https://github.com/<owner>/<repo>/releases/download/beta-latest/Recordme.dmg
+      - name: Publish beta pre-release
+        if: github.event_name == 'workflow_dispatch' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SUM=$(shasum -a 256 Recordme.dmg | cut -d' ' -f1)
+          cat > notes.md <<NOTES
+          Test build ${{ github.run_number }} from commit ${GITHUB_SHA::7}. Universal (Apple Silicon + Intel), macOS 14.4 or later.
+
+          **Install:** open Recordme.dmg, drag Recordme to Applications, then run in Terminal:
+
+              xattr -dr com.apple.quarantine /Applications/Recordme.app
+              open /Applications/Recordme.app
+
+          This build is not notarized yet, which is why the command above is needed. Full guide: INSTALL.md in the repository.
+
+          SHA-256: \`$SUM\`
+          NOTES
+          gh release delete beta-latest --yes --cleanup-tag || true
+          gh release create beta-latest Recordme.dmg \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Recordme beta (build ${{ github.run_number }})" \
+            --notes-file notes.md
