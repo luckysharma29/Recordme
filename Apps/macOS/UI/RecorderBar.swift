@@ -42,11 +42,9 @@ struct RecorderBar: View {
                             .frame(maxWidth: 300)
                             .disabled(recorder.isBusy)
                         Spacer()
-                        if let title = transcriber.currentTitle {
-                            VStack(alignment: .trailing, spacing: 2) {
-                                Text("\(transcriber.phase) \(title)").font(.caption).lineLimit(1)
-                                ProgressView(value: transcriber.progress).frame(width: 200)
-                            }
+                        if let latest = recorder.recordings.first {
+                            RecordingStatusRow(manifest: latest)
+                                .frame(maxWidth: 360, alignment: .trailing)
                         }
                     }
                 }

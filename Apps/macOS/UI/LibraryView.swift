@@ -16,12 +16,10 @@ struct LibraryView: View {
             TableColumn("Duration") { Text(TimeFormat.clock($0.duration)).monospacedDigit() }
                 .width(70)
             TableColumn("Capture", value: \.captureScope)
-            TableColumn("Status") { m in
-                Text(Self.statusLabel(m.status))
-                    .foregroundStyle(m.status == .needsRetry ? .red : .primary)
-                    .help(m.transcriptionError ?? m.transcriptionEngine.map { "Engine: \($0)" } ?? "")
+            TableColumn("Transcript") { m in
+                RecordingStatusRow(manifest: m, showTitle: false)
             }
-            .width(130)
+            .width(min: 220, ideal: 300)
         }
         .contextMenu(forSelectionType: UUID.self) { ids in
             if let id = ids.first, let manifest = recorder.recordings.first(where: { $0.id == id }) {

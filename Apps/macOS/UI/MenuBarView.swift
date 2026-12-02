@@ -108,27 +108,9 @@ struct MenuBarView: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if let title = transcriber.currentTitle {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("\(transcriber.phase) \(title)").font(.caption).lineLimit(1)
-                    ProgressView(value: transcriber.progress).controlSize(.small)
-                }
-            } else if let latest = recorder.recordings.first, !recorder.isRecording {
-                HStack {
-                    Text("Last: \(latest.title) · \(TimeFormat.clock(latest.duration))")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                    Spacer()
-                    if latest.status == .completed {
-                        Button("Transcript") {
-                            openWindow(id: "transcript", value: latest.id)
-                            NSApp.activate(ignoringOtherApps: true)
-                        }
-                        .buttonStyle(.link)
-                        .font(.caption)
-                    }
-                }
+            if let latest = recorder.recordings.first, !recorder.isRecording {
+                RecordingStatusRow(manifest: latest)
+                Divider()
             }
             HStack {
                 Button("Open Recordme") {

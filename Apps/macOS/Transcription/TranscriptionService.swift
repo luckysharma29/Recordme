@@ -13,6 +13,7 @@ extension Notification.Name {
 @MainActor
 final class TranscriptionService: ObservableObject {
     @Published private(set) var currentTitle: String?
+    @Published private(set) var currentID: UUID?
     @Published private(set) var progress: Double = 0
     @Published private(set) var phase: String = ""
 
@@ -53,6 +54,7 @@ final class TranscriptionService: ObservableObject {
             }
             self?.worker = nil
             self?.currentTitle = nil
+            self?.currentID = nil
             self?.phase = ""
         }
     }
@@ -65,6 +67,7 @@ final class TranscriptionService: ObservableObject {
         try? store.write(manifest)
         notifyLibrary()
         currentTitle = manifest.title
+        currentID = manifest.id
         progress = 0
 
         do {
@@ -109,6 +112,7 @@ final class TranscriptionService: ObservableObject {
         } catch {
             manifest.status = .needsRetry
             manifest.transcriptionError = error.localizedDescription
+            NSLog("Recordme: transcription failed for \(manifest.id): \(String(describing: error))")
         }
         manifest.updatedAt = Date()
         try? store.write(manifest)
