@@ -32,13 +32,21 @@ struct LibraryView: View {
                 openWindow(id: "transcript", value: id)
             }
         }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            VStack(spacing: 0) {
+                RecorderBar()
+                Divider()
+            }
+            .background(.bar)
+        }
         .toolbar {
             Button("Refresh", systemImage: "arrow.clockwise") { recorder.refreshLibrary() }
+            SettingsLink { Label("Settings", systemImage: "gear") }
         }
         .overlay {
             if recorder.recordings.isEmpty {
                 ContentUnavailableView("No recordings yet", systemImage: "waveform",
-                                       description: Text("Start one from the menu bar."))
+                                       description: Text("Press Start recording above. Your recordings and transcripts appear here."))
             }
         }
         .onAppear { recorder.refreshLibrary() }

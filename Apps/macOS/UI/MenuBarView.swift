@@ -131,7 +131,7 @@ struct MenuBarView: View {
                 }
             }
             HStack {
-                Button("Library") {
+                Button("Open Recordme") {
                     openWindow(id: "library")
                     NSApp.activate(ignoringOtherApps: true)
                 }

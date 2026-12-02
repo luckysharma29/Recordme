@@ -5,6 +5,7 @@ import SwiftUI
 /// Menu bar first app (design 9).
 @main
 struct RecordmeMacApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var recorder: RecordingController
     @StateObject private var settings: TranscriptionSettings
     @StateObject private var transcriber: TranscriptionService
@@ -17,6 +18,15 @@ struct RecordmeMacApp: App {
     }
 
     var body: some Scene {
+        // Main window opens on launch and when the Dock icon is clicked.
+        Window("Recordme", id: "library") {
+            LibraryView()
+                .environmentObject(recorder)
+                .environmentObject(transcriber)
+                .frame(minWidth: 760, minHeight: 460)
+        }
+        .defaultSize(width: 900, height: 560)
+
         MenuBarExtra {
             MenuBarView()
                 .environmentObject(recorder)
@@ -25,13 +35,6 @@ struct RecordmeMacApp: App {
             MenuBarLabel(state: recorder.state, elapsed: recorder.elapsed, transcribing: transcriber.currentTitle != nil)
         }
         .menuBarExtraStyle(.window)
-
-        Window("Recordme Library", id: "library") {
-            LibraryView()
-                .environmentObject(recorder)
-                .environmentObject(transcriber)
-                .frame(minWidth: 760, minHeight: 420)
-        }
 
         WindowGroup("Transcript", id: "transcript", for: UUID.self) { $id in
             if let id {
@@ -73,4 +76,10 @@ struct MenuBarLabel: View {
             Image(systemName: transcribing ? "text.bubble" : "waveform")
         }
     }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// Closing the window keeps Recordme running so a recording in progress continues
+    /// and the menu bar control stays available.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 }

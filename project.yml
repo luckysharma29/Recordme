@@ -26,6 +26,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.recordme.mac
         PRODUCT_NAME: Recordme
         ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
     dependencies:
       - package: RecordmeCore
@@ -33,7 +34,7 @@ targets:
     info:
       path: Apps/macOS/Info.plist
       properties:
-        LSUIElement: true
+        LSUIElement: false
         LSApplicationCategoryType: public.app-category.productivity
         NSHumanReadableCopyright: Recordings stay on this Mac.
         NSMicrophoneUsageDescription: Recordme records your microphone so your side of the meeting is transcribed.
