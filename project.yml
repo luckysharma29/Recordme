@@ -30,7 +30,12 @@ targets:
         CODE_SIGN_STYLE: Automatic
     dependencies:
       - package: RecordmeCore
+        product: RecordmeCore
       - package: WhisperKit
+      - target: recordme-mcp
+        embed: true
+        copy:
+          destination: executables
     info:
       path: Apps/macOS/Info.plist
       properties:
@@ -46,6 +51,20 @@ targets:
       properties:
         com.apple.security.device.audio-input: true
         com.apple.security.network.client: true
+  recordme-mcp:
+    type: tool
+    platform: macOS
+    sources: [Sources/recordme-mcp]
+    dependencies:
+      - package: RecordmeCore
+        product: RecordmeCore
+      - package: RecordmeCore
+        product: RecordmeMCP
+    settings:
+      base:
+        PRODUCT_NAME: recordme-mcp
+        PRODUCT_BUNDLE_IDENTIFIER: com.recordme.mcp
+        SKIP_INSTALL: YES
   RecordmeiOS:
     type: application
     platform: iOS
@@ -57,6 +76,7 @@ targets:
         PRODUCT_NAME: Recordme
     dependencies:
       - package: RecordmeCore
+        product: RecordmeCore
     info:
       path: Apps/iOS/Info.plist
       properties:

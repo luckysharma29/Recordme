@@ -43,6 +43,7 @@ Most meeting tools upload your audio, add a bot to the call and hand you an AI s
 | Accuracy guards | Echo of the remote side on your mic is not duplicated under Me; silent tracks are skipped so no text is invented |
 | Library | Recordings with status, open transcript, search within a transcript, play each track, re-transcribe with other settings |
 | Export | TXT, Markdown, SRT, WebVTT, JSON, and the audio as M4A |
+| Claude integration | Built-in local MCP server: let Claude Desktop or Claude Code list, read and search your transcripts when you ask. Off until you connect it ([guide](docs/claude-integration.md)) |
 | Consent | First-run legal notice and a one-click consent message to paste into the meeting chat |
 
 ## Install
@@ -57,9 +58,13 @@ Most meeting tools upload your audio, add a bot to the call and hand you an AI s
 
 Requires macOS 14.4 or later, Apple Silicon or Intel. Details and troubleshooting: [INSTALL.md](INSTALL.md). Want the newest unreleased build? Use the [beta](https://github.com/luckysharma29/Recordme/releases/tag/beta-latest).
 
+## Use with Claude
+
+Settings > **Claude** > **Connect to Claude**, restart Claude Desktop, then ask things like *"Get my latest Recordme transcript and draft follow-up notes"*. Claude Code works too. Recordme stays raw-transcript-only; Claude just gets read access to the text when you ask. See [docs/claude-integration.md](docs/claude-integration.md).
+
 ## Privacy
 
-Audio and transcripts are stored in `~/Library/Application Support/Recordme`. Recordme makes no network requests except a one-time download of the speech model (from Apple, or from Hugging Face for Whisper). There is no telemetry and no account.
+Audio and transcripts are stored in `~/Library/Application Support/Recordme`. Recordme makes no network requests except a one-time download of the speech model (from Apple, or from Hugging Face for Whisper). There is no telemetry and no account. If you connect Claude, transcript text that Claude requests is sent to your Claude account; audio never is.
 
 **Recording laws differ by place.** Many require every participant's consent. You are responsible for telling people and getting consent where required.
 

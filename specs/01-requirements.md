@@ -97,12 +97,21 @@ Priority: **M** = Must (MVP), **S** = Should (v1.0), **C** = Could (later).
 | REQ-SYN-002 | S | Where sync is enabled, an iPhone recording may be transcribed on the Mac if the user prefers higher-accuracy models (deferred transcription). |
 | REQ-SYN-003 | C | Where the user configures it, the system shall back up encrypted recordings to an S3-compatible bucket they own (for example AWS S3). |
 
-### 4.6 Privacy, consent and compliance (PRV)
+### 4.6 Integrations (INT)
+
+| ID | Pri | Requirement |
+| --- | --- | --- |
+| REQ-INT-001 | S | The system shall provide a local, read-only MCP server so that MCP clients (Claude Desktop, Claude Code) can list recordings, fetch a transcript and search across transcripts. |
+| REQ-INT-002 | S | The MCP server shall return transcripts verbatim in the user's chosen format (text, Markdown, SRT, WebVTT, JSON) and shall never modify the library. |
+| REQ-INT-003 | S | The integration shall be off by default; the user enables it from Settings, which registers the server with Claude Desktop, and can disable it the same way. |
+| REQ-INT-004 | S | Settings shall state that transcript text requested by Claude is sent to the user's Claude account, and audio is never exposed. |
+
+### 4.7 Privacy, consent and compliance (PRV)
 
 | ID | Pri | Requirement |
 | --- | --- | --- |
 | REQ-PRV-001 | M | The system shall request only the permissions it needs, at the point of first use, with a plain-language explanation. |
-| REQ-PRV-002 | M | The system shall not transmit audio or transcripts off-device except through user-enabled sync or export. |
+| REQ-PRV-002 | M | The system shall not transmit audio or transcripts off-device except through user-enabled sync, export or the user-enabled Claude integration (REQ-INT-003). |
 | REQ-PRV-003 | M | Before the first recording, the system shall show a one-time notice that recording laws vary and that participant consent may be required. |
 | REQ-PRV-004 | S | The system shall offer a one-click "copy consent message" (for meeting chat) when a call recording starts. |
 | REQ-PRV-005 | S | Data at rest shall use iOS/macOS Data Protection (complete until first unlock as minimum). |

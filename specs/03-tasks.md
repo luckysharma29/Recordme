@@ -34,6 +34,13 @@ Each task lists the requirements it satisfies. A task is done when its acceptanc
 | T-02-05 | Transcript window with search, copy and export | REQ-EXP-001, REQ-LIB-003 (partial) | Built |
 | T-QA-01 | WER harness (`recordme-wer`) | NFR-03 | Harness built; benchmark audio set still to be recorded |
 
+## Milestone 2b: Claude integration
+
+| ID | Task | Traces to | Status |
+| --- | --- | --- | --- |
+| T-2B-01 | Read-only MCP server (`RecordmeMCP`, `recordme-mcp`) with list, get and search tools | REQ-INT-001, 002 | Built, unit tested |
+| T-2B-02 | Bundle server in the app; Settings > Claude connect/disconnect for Claude Desktop, Claude Code command | REQ-INT-003, 004 | Built, needs on-device test |
+
 ## Milestone 3: Library (weeks 4 to 5)
 
 | ID | Task | Traces to |
